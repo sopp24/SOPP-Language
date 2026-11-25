@@ -33,9 +33,9 @@ Vous n'avez besoin ni de git, ni de ligne de commande. Tout se fait depuis le si
 1. Créez un compte sur **github.com** si vous n'en avez pas.
 2. En haut à droite, **+** puis **New repository**.
 3. Nommez-le, par exemple `interprete`. Laissez-le sur **Public** — l'hébergement de pages depuis un dépôt privé demande un compte payant. Le dépôt ne contient aucune donnée personnelle et jamais votre clé API : elle ne sera tapée que dans le navigateur, au moment de l'usage.
-4. Cochez rien d'autre, cliquez **Create repository**.
+4. Ne cochez rien d'autre, cliquez **Create repository**.
 5. Sur la page du dépôt vide, cliquez **uploading an existing file**.
-6. Glissez-y **tous les fichiers de ce dossier** : `index.html`, `manifest.webmanifest`, `sw.js`, `robots.txt`, `.nojekyll`, `icon-192.png`, `icon-512.png`, `icon-maskable.png`, `apple-touch-icon.png`. Le dossier `cloudflare-relay/` contient le code source du relais facultatif, à déployer séparément chez Cloudflare.
+6. Glissez-y **tous les fichiers de ce dossier** : `index.html`, `sopp-gate.js`, `manifest.webmanifest`, `sw.js`, `robots.txt`, `.nojekyll`, `icon-192.png`, `icon-512.png`, `icon-maskable.png`, `apple-touch-icon.png`. Le dossier `cloudflare-relay/` contient le code source du relais facultatif, à déployer séparément chez Cloudflare.
 7. Tout en bas, cliquez **Commit changes**.
 8. Onglet **Settings** du dépôt, puis **Pages** dans la colonne de gauche.
 9. Sous *Build and deployment* → *Source*, choisissez **Deploy from a branch**. Juste en dessous : branche **main**, dossier **/ (root)**. Cliquez **Save**.
@@ -176,6 +176,7 @@ Ce que ça change concrètement pour vous : votre appli continue de vivre sur Gi
 7. Retournez sur la page du Worker, onglet **Settings** → **Variables and Secrets** → **Add**.
    - Type **Secret**, nom `ANTHROPIC_API_KEY`, valeur : votre clé `sk-ant-...`.
    - Si vous voulez un mot de passe supplémentaire (recommandé), ajoutez une seconde entrée, type **Secret**, nom `APP_SECRET`, valeur : une phrase que vous inventez, par exemple `bureau-lyon-92`.
+   - Le relais n'accepte que les requêtes venant de l'origine `https://sopp24.github.io`. Si votre copie de l'appli est publiée ailleurs, ajoutez une entrée, type **Texte**, nom `ALLOWED_ORIGINS`, valeur : l'adresse du site sans le chemin, par exemple `https://votre-nom.github.io` (plusieurs adresses possibles, séparées par des virgules ; `*` autorise tout le monde, déconseillé).
 8. **Deploy** pour appliquer ces réglages. C'est terminé côté Cloudflare.
 
 ### Brancher l'appli dessus
@@ -203,6 +204,8 @@ Une personne qui préfère utiliser sa propre clé, ou son propre relais, reste 
 ### Ce que ce mot de passe protège, et ce qu'il ne protège pas
 
 Soyons précis, parce que c'est le genre de détail qui mérite de l'être. Le mot de passe du relais (`APP_SECRET`) est lu par l'appli et envoyé à chaque requête — il est donc, lui aussi, visible par quiconque inspecte le code de **votre propre copie** de la page, exactement comme le serait n'importe quelle valeur écrite dans le fichier. Il n'arrête pas une personne déterminée qui irait jusqu'à lire le source de votre page.
+
+Le relais refuse aussi les origines non autorisées, les requêtes de plus de 1 Mo, les messages mal formés et, à titre indicatif, plus de 60 requêtes par minute et par adresse (ce compteur est propre à chaque instance du Worker : il limite les rafales, il ne remplace pas le plafond de dépense).
 
 Ce qu'il arrête, en pratique : les robots qui scrutent le web à la recherche d'adresses `workers.dev` ouvertes et les essaient au hasard, et un visiteur curieux mais pas malveillant. C'est une protection réelle contre l'abus non ciblé, pas un coffre-fort. Le vrai filet de sécurité, celui qui borne les dégâts quoi qu'il arrive, reste le **plafond de dépense mensuel** sur votre compte Anthropic — mettez-le, quelle que soit la solution choisie ici.
 
@@ -375,9 +378,20 @@ index.html                      toute l'application : structure, styles, logique
 manifest.webmanifest            permet l'installation sur l'écran d'accueil
 sw.js                           met l'interface en cache pour un démarrage instantané
 robots.txt                      interdit l'indexation
+sopp-gate.js                    verrou d'accès « SOPP Agents », chargé en premier par index.html
+LICENSE                         droits d'utilisation
 icon-*.png                      icônes de l'application
 .nojekyll                       facultatif, désactive le traitement Jekyll de GitHub
 cloudflare-relay/worker.js      source du relais Cloudflare facultatif pour une clé Anthropic partagée, voir §3bis
 ```
 
 Toute l'interface reste dans `index.html` : aucun outil de compilation n'est nécessaire. Le fichier `cloudflare-relay/worker.js` est un **code source** à copier dans l'éditeur Cloudflare pour déployer le relais ; GitHub Pages ne l'exécute pas. Il ne contient aucune clé secrète.
+
+---
+
+## 12. Verrouillage d'accès
+
+Cette application est faite pour être ouverte depuis **SOPP Agents** (https://sopp24.github.io/SOPP-agents/), qui se déverrouille par Face ID / Touch ID puis ouvre l'application avec un jeton dans le fragment de l'adresse. En accès direct, la page affiche un écran de verrouillage et l'interface reste masquée. Le script `sopp-gate.js` est chargé en premier dans `index.html`.
+
+- Sur `localhost` / `127.0.0.1`, le verrou est désactivé pour le développement ; ajoutez `?soppgate=force` à l'adresse pour le forcer.
+- Un dépôt statique public ne peut pas cacher son code : le verrou empêche l'usage normal en dehors de SOPP Agents, pas la lecture des fichiers. Une vraie protection demande un dépôt privé derrière le Worker authentifié (voir `SOPP-agents/cloudflare-auth`).

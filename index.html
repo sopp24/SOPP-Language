@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
 <meta name="googlebot" content="noindex, nofollow">
+<script src="sopp-gate.js"></script>
 <meta name="description" content="SOPP Language — application d’interprétation orale en temps réel, dans les deux sens.">
 <meta name="theme-color" content="#0F1A20">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -397,7 +398,7 @@ input[type=range]{width:120px;accent-color:var(--them);flex:none}
     <button class="mode" id="mDocs" aria-pressed="false">Documents<small>photo, PDF, Word…</small></button>
   </div>
 
-  <div id="banner"></div>
+  <div id="banner" role="status" aria-live="polite"></div>
   <div id="feed"></div>
 
   <div id="live">
@@ -433,14 +434,14 @@ input[type=range]{width:120px;accent-color:var(--them);flex:none}
       <div class="trow trow-them">
         <span class="trole">Interlocuteur · <span id="tLangThem">EN</span></span>
         <div class="tinput">
-          <textarea id="taThem" rows="1" maxlength="4000" enterkeyhint="send" placeholder="Écrire…"></textarea>
+          <textarea id="taThem" aria-label="Texte de l’interlocuteur à traduire" rows="1" maxlength="4000" enterkeyhint="send" placeholder="Écrire…"></textarea>
           <button id="sendThem" aria-label="Traduire">➜</button>
         </div>
       </div>
       <div class="trow trow-me">
         <span class="trole">Moi · <span id="tLangMe">FR</span></span>
         <div class="tinput">
-          <textarea id="taMe" rows="1" maxlength="4000" enterkeyhint="send" placeholder="Écrire…"></textarea>
+          <textarea id="taMe" aria-label="Mon texte à traduire" rows="1" maxlength="4000" enterkeyhint="send" placeholder="Écrire…"></textarea>
           <button id="sendMe" aria-label="Traduire">➜</button>
         </div>
       </div>
@@ -448,9 +449,9 @@ input[type=range]{width:120px;accent-color:var(--them);flex:none}
   </footer>
 </div>
 
-<div class="sheet" id="sheetLang">
+<div class="sheet" id="sheetLang" role="dialog" aria-modal="true" aria-labelledby="sheetLangTitle">
   <div class="sheet-inner">
-    <h2>Langues</h2>
+    <h2 id="sheetLangTitle">Langues</h2>
     <p class="sub">Le canal « Interlocuteur » écoute sa langue et vous restitue la vôtre. Le canal « Moi » fait l'inverse.</p>
     <div class="field"><label for="selThem">Langue de l'interlocuteur</label><select id="selThem"></select></div>
     <div class="field"><label for="selMe">Ma langue</label><select id="selMe"></select></div>
@@ -460,9 +461,9 @@ input[type=range]{width:120px;accent-color:var(--them);flex:none}
   </div>
 </div>
 
-<div class="sheet" id="docSheet">
+<div class="sheet" id="docSheet" role="dialog" aria-modal="true" aria-labelledby="docSheetTitle">
   <div class="sheet-inner">
-    <h2>Traduire une photo ou un fichier</h2>
+    <h2 id="docSheetTitle">Traduire une photo ou un fichier</h2>
     <p class="sub">Choisissez la langue présente dans le document et la langue dans laquelle vous voulez le rendre.</p>
 
     <div class="field"><label for="docSelFrom">Langue du document</label><select id="docSelFrom"></select></div>
@@ -483,19 +484,19 @@ input[type=range]{width:120px;accent-color:var(--them);flex:none}
   </div>
 </div>
 
-<div class="sheet" id="sheetSet">
+<div class="sheet" id="sheetSet" role="dialog" aria-modal="true" aria-labelledby="sheetSetTitle">
   <div class="sheet-inner">
-    <h2>Réglages</h2>
+    <h2 id="sheetSetTitle">Réglages</h2>
     <p class="sub">Tout reste sur cet appareil.</p>
 
     <div class="grp">Conversation</div>
     <div class="row">
       <div><div class="lab">Mains libres</div><div class="desc">Passe à l'autre canal après chaque prise de parole</div></div>
-      <button class="toggle" id="tgHands" aria-pressed="false"></button>
+      <button class="toggle" id="tgHands" aria-label="Mains libres" aria-pressed="false"></button>
     </div>
     <div class="row">
       <div><div class="lab">Afficher le texte d'origine</div><div class="desc">Sous chaque traduction</div></div>
-      <button class="toggle" id="tgSrc" aria-pressed="true"></button>
+      <button class="toggle" id="tgSrc" aria-label="Afficher le texte d'origine" aria-pressed="true"></button>
     </div>
     <div class="field">
       <label for="txtContext">Contexte du rendez-vous</label>
@@ -506,19 +507,19 @@ input[type=range]{width:120px;accent-color:var(--them);flex:none}
     <div class="grp">Voix et intonation</div>
     <div class="row">
       <div><div class="lab">Lecture à voix haute</div><div class="desc">Décochez pour un usage silencieux</div></div>
-      <button class="toggle" id="tgVoice" aria-pressed="true"></button>
+      <button class="toggle" id="tgVoice" aria-label="Lecture à voix haute" aria-pressed="true"></button>
     </div>
     <div class="row">
       <div><div class="lab">Débit de base</div><div class="desc" id="rateVal">1.0×</div></div>
-      <input type="range" id="rngRate" min="0.7" max="1.6" step="0.05" value="1">
+      <input type="range" id="rngRate" aria-label="Débit de base" min="0.7" max="1.6" step="0.05" value="1">
     </div>
     <div class="row">
       <div><div class="lab">Refléter l'intonation</div><div class="desc">Reprend le rythme, l'énergie et la hauteur de la voix d'origine. Demande le micro d'analyse.</div></div>
-      <button class="toggle" id="tgProsody" aria-pressed="false"></button>
+      <button class="toggle" id="tgProsody" aria-label="Refléter l'intonation" aria-pressed="false"></button>
     </div>
     <div class="row">
       <div><div class="lab">Intensité du reflet</div><div class="desc" id="prosVal">50 %</div></div>
-      <input type="range" id="rngProsody" min="0" max="1" step="0.05" value="0.5">
+      <input type="range" id="rngProsody" aria-label="Intensité du reflet" min="0" max="1" step="0.05" value="0.5">
     </div>
     <div class="field"><label for="selVoiceThem">Voix pour ma langue (ce que j'entends)</label><select id="selVoiceThem"></select></div>
     <div class="field"><label for="selVoiceMe">Voix pour la langue de l'interlocuteur</label><select id="selVoiceMe"></select></div>
@@ -526,11 +527,11 @@ input[type=range]{width:120px;accent-color:var(--them);flex:none}
     <div class="grp">Micro et bruit ambiant</div>
     <div class="row">
       <div><div class="lab">Filtre voix proche</div><div class="desc">Rejette ce qui est dit trop loin ou trop bas — marché, salle bruyante, conversations voisines</div></div>
-      <button class="toggle" id="tgGate" aria-pressed="false"></button>
+      <button class="toggle" id="tgGate" aria-label="Filtre voix proche" aria-pressed="false"></button>
     </div>
     <div class="row">
       <div><div class="lab">Sensibilité</div><div class="desc" id="gateVal">12 dB au-dessus du fond</div></div>
-      <input type="range" id="rngGate" min="4" max="26" step="1" value="12">
+      <input type="range" id="rngGate" aria-label="Sensibilité" min="4" max="26" step="1" value="12">
     </div>
     <div class="row">
       <div><div class="lab">Verrouiller sur une voix</div><div class="desc" id="lockDesc">Aucune voix mémorisée</div></div>
@@ -550,15 +551,15 @@ input[type=range]{width:120px;accent-color:var(--them);flex:none}
     <div class="grp">Mode conférence</div>
     <div class="row">
       <div><div class="lab">Fréquence des puces</div><div class="desc" id="ivalVal">toutes les 45 s</div></div>
-      <input type="range" id="rngIval" min="20" max="180" step="5" value="45">
+      <input type="range" id="rngIval" aria-label="Fréquence des puces" min="20" max="180" step="5" value="45">
     </div>
     <div class="row">
       <div><div class="lab">Puces détaillées</div><div class="desc">Plus de points, plus de détail par point</div></div>
-      <button class="toggle" id="tgDense" aria-pressed="false"></button>
+      <button class="toggle" id="tgDense" aria-label="Puces détaillées" aria-pressed="false"></button>
     </div>
     <div class="row">
       <div><div class="lab">Lire les puces à voix haute</div><div class="desc">Désactivé par défaut&nbsp;: lire fatigue moins qu'écouter</div></div>
-      <button class="toggle" id="tgSpeakBullets" aria-pressed="false"></button>
+      <button class="toggle" id="tgSpeakBullets" aria-label="Lire les puces à voix haute" aria-pressed="false"></button>
     </div>
 
     <div class="grp">Traducteur</div>
@@ -569,7 +570,7 @@ input[type=range]{width:120px;accent-color:var(--them);flex:none}
     </div>
     <div class="row">
       <div><div class="lab">Secours automatique</div><div class="desc">Bascule sur un autre moteur si le principal sature ou refuse</div></div>
-      <button class="toggle" id="tgFallback" aria-pressed="true"></button>
+      <button class="toggle" id="tgFallback" aria-label="Secours automatique" aria-pressed="true"></button>
     </div>
     <div class="note" id="provCaps"></div>
 
@@ -593,7 +594,7 @@ input[type=range]{width:120px;accent-color:var(--them);flex:none}
     <div id="cfgMM" style="display:none">
       <div class="field">
         <label for="inpMMail">Adresse e-mail — facultative</label>
-        <input type="text" id="inpMMail" placeholder="vous@exemple.fr" autocomplete="off" spellcheck="false">
+        <input type="text" inputmode="email" id="inpMMail" placeholder="vous@exemple.fr" autocomplete="off" spellcheck="false">
         <div class="note">Sans e-mail&nbsp;: 5 000 caractères par jour. Avec&nbsp;: 50 000. Ni inscription ni vérification, l'adresse sert juste de compteur.</div>
       </div>
       <button class="btn ghost" id="btnMMTest">Tester la connexion</button>
@@ -637,7 +638,7 @@ input[type=range]{width:120px;accent-color:var(--them);flex:none}
     <div class="grp">Données</div>
     <div class="row">
       <div><div class="lab">Écran clair</div><div class="desc">Plus lisible en plein soleil</div></div>
-      <button class="toggle" id="tgTheme" aria-pressed="false"></button>
+      <button class="toggle" id="tgTheme" aria-label="Écran clair" aria-pressed="false"></button>
     </div>
     <button class="btn ghost" id="btnCopy">Copier la transcription</button>
     <button class="btn ghost" id="btnSave">Enregistrer la transcription</button>
@@ -1165,8 +1166,9 @@ async function startMonitor(){
   if(mon.on) return true;
   if(!S.prosody && !S.gate) return false;
   if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){ mon.err = "micro inaccessible"; return false; }
+  let stream = null;
   try{
-    const stream = await navigator.mediaDevices.getUserMedia({
+    stream = await navigator.mediaDevices.getUserMedia({
       audio:{ echoCancellation:true, noiseSuppression:true, autoGainControl:true }
     });
     const AC = window.AudioContext || window.webkitAudioContext;
@@ -1183,6 +1185,7 @@ async function startMonitor(){
     $("meter").classList.add("show");
     return true;
   }catch(e){
+    if(stream){ try{ stream.getTracks().forEach(t => t.stop()); }catch(err){} }   /* ne laisse pas le micro ouvert */
     mon.on = false;
     mon.err = (e && e.name === "NotAllowedError") ? "micro refusé" : "micro indisponible";
     return false;
@@ -1326,7 +1329,7 @@ function setLockDesc(t){ const e = $("lockDesc"); if(e) e.textContent = t; }
 /* =========================================================
    5. SYNTHÈSE VOCALE
    ========================================================= */
-let voices = [], speaking = false, speakQ = [], ttsWarmed = false;
+let voices = [], speaking = false, speakQ = [], ttsWarmed = false, ttsSeq = 0, ttsWd = null;
 function loadVoices(){ try{ voices = speechSynthesis.getVoices() || []; }catch(e){ voices = []; } }
 if("speechSynthesis" in window){
   loadVoices();
@@ -1376,21 +1379,28 @@ function drainSpeech(){
   suspendRecognition();
   setStatus("busy", "Lecture…");
   let done = false;
+  const mySeq = ++ttsSeq;
   const finish = () => {
-    if(done) return; done = true;
+    /* un énoncé annulé (stopSpeaking) ne doit pas rouvrir le micro pendant que le suivant parle */
+    if(done || mySeq !== ttsSeq) return; done = true;
     speaking = false;
-    clearTimeout(wd);
+    clearTimeout(ttsWd);
     if(speakQ.length) drainSpeech();
     else resumeRecognition();
   };
   u.onend = finish; u.onerror = finish;
-  const wd = setTimeout(() => { try{ speechSynthesis.cancel(); }catch(e){} finish(); }, 4500 + item.text.length * 130);
+  clearTimeout(ttsWd);
+  ttsWd = setTimeout(() => { try{ speechSynthesis.cancel(); }catch(e){} finish(); }, 4500 + item.text.length * 130);
   try{ speechSynthesis.speak(u); }catch(e){ finish(); }
 }
 function stopSpeaking(){
+  const wasSpeaking = speaking;
   speakQ.length = 0;
+  ttsSeq++; clearTimeout(ttsWd);
   try{ speechSynthesis.cancel(); }catch(e){}
   speaking = false;
+  /* si la lecture interrompue avait coupé le micro et que personne ne le rouvre, on le rouvre */
+  if(wasSpeaking && listening && suspended && !rec) resumeRecognition();
 }
 
 /* =========================================================
@@ -1537,6 +1547,11 @@ async function startInternalListening(){
 
     ws.onmessage = ev => {
       let msg; try{ msg = JSON.parse(ev.data); }catch(e){ return; }
+      if(msg.error){
+        stopInternalListening(true);
+        showBanner("<b>Gemini Live :</b> " + esc(msg.error.message || "erreur de transcription") + ".");
+        return;
+      }
       const content = msg.serverContent;
       if(!content) return;
       const interim = content.interimInputTranscription && content.interimInputTranscription.text;
@@ -1546,10 +1561,6 @@ async function startInternalListening(){
         utterT0 = now();
         onUtterance(finalText);
         setLive("");
-      }
-      if(msg.error){
-        stopInternalListening(true);
-        showBanner("<b>Gemini Live :</b> " + esc(msg.error.message || "erreur de transcription") + ".");
       }
     };
 
@@ -1593,6 +1604,9 @@ async function startInternalListening(){
     internal.closedByUser = true;
     closeInternalSocket();
     stopInternalStreamTracks();
+    /* le partage d'écran peut avoir démarré avant que internal.stream soit renseigné : on l'arrête quand même */
+    if(stream){ try{ stream.getTracks().forEach(t => t.stop()); }catch(err){} }
+    if(ctx){ try{ ctx.close(); }catch(err){} }
     internalListening = false;
     renderControls();
     setStatus("", "Prêt");
@@ -1645,6 +1659,12 @@ function buildRec(langKey){
       showBanner("<b>Micro refusé.</b> Autorisez le microphone pour cette page dans les réglages du navigateur, puis rechargez.");
     } else if(e === "network"){
       showBanner("<b>La reconnaissance vocale a perdu le réseau.</b> Elle a besoin d'une connexion active.");
+    } else if(e === "language-not-supported" || e === "audio-capture"){
+      /* inutile de relancer en boucle : la reconnaissance échouerait à chaque fois */
+      stopListening();
+      showBanner(e === "audio-capture"
+        ? "<b>Aucun micro détecté.</b> Branchez ou autorisez un microphone, puis réessayez."
+        : "<b>Ce navigateur ne reconnaît pas cette langue à l'oral.</b> Choisissez une autre langue, ou utilisez le mode Texte ou Documents.");
     }
   };
   r.onend = () => { if(listening && !suspended && !speaking) scheduleRestart(); };
@@ -1732,7 +1752,8 @@ function listeningLabel(){
 function setLive(txt){
   if(!$("live").classList.contains("show")) return;
   const el = $("liveTxt");
-  el.dir=LANGS[S.them].dir||"ltr";el.lang=LANGS[S.them].bcp;
+  const liveLang = LANGS[sideOf(activeSide()).from];
+  el.dir=liveLang.dir||"ltr";el.lang=liveLang.bcp;
   if(txt && txt.trim()){ el.innerHTML = "<span>" + esc(txt) + "</span>"; return; }
   if(internalListening) el.textContent = "Capture audio de l’appareil — transcription en " + LANGS[S.them].code + "…";
   else if(S.mode === "conf") el.textContent = "Notes en cours — " + S.confLog.length + " passage(s) captés";
@@ -1743,7 +1764,16 @@ function setStatus(cls, txt){ $("dot").className = cls || ""; $("statusTxt").tex
 
 /* veille écran */
 let wake = null;
-async function requestWake(){ try{ if("wakeLock" in navigator && !wake) wake = await navigator.wakeLock.request("screen"); }catch(e){} }
+async function requestWake(){
+  try{
+    if("wakeLock" in navigator && !wake){
+      const lock = await navigator.wakeLock.request("screen");
+      wake = lock;
+      /* le système libère le verrou quand l'onglet passe en arrière-plan : on l'oublie pour pouvoir le redemander */
+      lock.addEventListener("release", () => { if(wake === lock) wake = null; });
+    }
+  }catch(e){}
+}
 function releaseWake(){ try{ if(wake){ wake.release(); wake = null; } }catch(e){} }
 document.addEventListener("visibilitychange", () => { if(document.visibilityState === "visible" && listening) requestWake(); });
 
@@ -1904,8 +1934,12 @@ function flashLive(msg){
 async function pump(){
   if(working) return;
   working = true;
-  while(queue.length){ await translateTurn(queue.shift()); }
-  working = false;
+  try{
+    while(queue.length){
+      try{ await translateTurn(queue.shift()); }
+      catch(e){ console.error(e); }          /* une phrase en échec ne doit pas bloquer la file */
+    }
+  } finally { working = false; }
 }
 
 const TERM = /[.!?。！？…।؟]["'»”’)\]]*(\s|$)/g;
@@ -3928,7 +3962,14 @@ $("setDone").onclick = () => closeSheet("sheetSet");
 document.addEventListener("keydown", ev => {
   const tag = ev.target.tagName;
   if(tag === "SELECT" || tag === "INPUT" || tag === "TEXTAREA") return;
+  if(ev.key === "Escape"){
+    $("big").classList.remove("show");
+    document.querySelectorAll(".sheet").forEach(s => s.classList.remove("show"));
+    return;
+  }
   if(S.mode === "text") return;
+  if(document.querySelector(".sheet.show") || $("big").classList.contains("show")) return;   /* raccourcis inactifs sous une fenêtre ouverte */
+  if(ev.code === "Space" && (tag === "BUTTON" || tag === "A")) return;                      /* Espace doit activer le bouton ciblé */
   if(ev.code === "Space"){
     ev.preventDefault();
     if(internalListening) stopInternalListening();
@@ -3937,10 +3978,6 @@ document.addEventListener("keydown", ev => {
   }
   if(ev.key === "1") startListening("them");
   if(ev.key === "2" && S.mode === "conv") startListening("me");
-  if(ev.key === "Escape"){
-    $("big").classList.remove("show");
-    document.querySelectorAll(".sheet").forEach(s => s.classList.remove("show"));
-  }
 });
 
 /* =========================================================
