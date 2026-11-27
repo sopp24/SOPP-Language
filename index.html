@@ -4009,3 +4009,9 @@ button,.qb,.btn,.toggle,.pair-code,.swap-icon{min-height:44px}
 #swapLangBtn{min-width:44px;min-height:44px}
 #shareBtnDesktop,#shareBtnMobile{min-height:44px}
 .quickbar button,.channels button,.docbar .btn{min-height:44px}
+
+
+/* SOPP Language — les champs de texte conservent 16 px au clavier iOS */
+@media(max-width:759px){
+  input:not([type=checkbox]),select,textarea{font-size:16px!important;min-height:44px}
+}
