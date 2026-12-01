@@ -370,6 +370,48 @@ input[type=range]{width:120px;accent-color:var(--them);flex:none}
 #app>footer{padding-bottom:calc(78px + env(safe-area-inset-bottom))}
 @media(max-width:520px){.sopp-home-float{width:52px;height:52px;bottom:max(9px,env(safe-area-inset-bottom))}}
 @media(prefers-reduced-motion:reduce){.sopp-home-float{transition:none}}
+
+/* SOPP Language — confort tactile et lisibilité dans les deux thèmes */
+:root{--text-dim:#a7b7bf;--text-faint:#8499a5}
+:root[data-theme="light"]{--text-dim:#405a67;--text-faint:#687f8b}
+button,.qb,.btn,.toggle,.pair-code,.swap-icon{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button,.qb,.toggle{min-height:42px}
+.btn{min-height:48px;padding:13px 16px}
+.sheet-inner{overscroll-behavior:contain}
+.sheet h2{line-height:1.2}
+.sheet p.sub,.note,.row .desc{line-height:1.6}
+@media(min-width:960px){
+  #app{max-width:1440px;margin-inline:auto}
+  .sheet-inner{width:min(760px,calc(100% - 40px));max-width:760px}
+  .sheet.show{align-items:center}
+}
+@media(max-width:759px){
+  body{min-height:100svh}
+  #app{min-height:100svh;padding-bottom:env(safe-area-inset-bottom)}
+  .quickbar,.channels{gap:7px}
+  .quickbar button,.channels button{min-height:44px}
+  .sheet-inner{padding-bottom:calc(26px + env(safe-area-inset-bottom))}
+  .sheet .field input,.sheet .field select,.sheet textarea{font-size:16px;min-height:46px}
+  .row{gap:10px}
+}
+@media(max-width:370px){
+  .quickbar{gap:5px}
+  .quickbar button{padding-inline:9px}
+}
+
+
+/* SOPP Language — finitions iOS : cibles tactiles cohérentes */
+button,.qb,.btn,.toggle,.pair-code,.swap-icon{min-height:44px}
+#swapLangBtn{min-width:44px;min-height:44px}
+#shareBtnDesktop,#shareBtnMobile{min-height:44px}
+.quickbar button,.channels button,.docbar .btn{min-height:44px}
+
+
+/* SOPP Language — les champs de texte conservent 16 px au clavier iOS */
+@media(max-width:759px){
+  input:not([type=checkbox]),select,textarea{font-size:16px!important;min-height:44px}
+}
+
 </style>
 </head>
 <body>
@@ -4007,21 +4049,8 @@ if(!window.claude && "serviceWorker" in navigator && location.protocol === "http
 
 </script>
 <a style="display:none!important" aria-hidden="true" tabindex="-1" class="sopp-home-float" href="https://sopp24.github.io/SOPP-agents/" aria-label="Retour à l’accueil de SOPP Agents" title="Retour à SOPP Agents"><img src="https://sopp24.github.io/SOPP-agents/assets/brand-mark.webp" alt="" aria-hidden="true"></a>
-<script>
-(() => {
-  const button = document.querySelector(".sopp-home-float");
-  if (!button) return;
-
-  // The shortcut is enabled only on links explicitly opened from SOPP Agents.
-  const openedFromLibrary =
-    new URLSearchParams(window.location.search).get("from") === "sopp-agents";
-
-  if (!openedFromLibrary) return;
-
-  button.style.setProperty("display", "grid", "important");
-  button.setAttribute("aria-hidden", "false");
-  button.removeAttribute("tabindex");
-})();
-</script>
+<script src="https://sopp24.github.io/SOPP-agents/sopp-home-float.js?v=20261126-2" defer></script>
 </body>
 </html>
+
+
