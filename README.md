@@ -1,10 +1,35 @@
-# Interprète
+# SOPP Language
 
-Traduction orale en temps réel, dans les deux sens, entre **anglais, chinois mandarin, hindi, espagnol, français, arabe, bengali, russe, portugais, ourdou et japonais**.
+Interprète multilingue de la bibliothèque **SOPP Agents** : traduction orale en temps réel, dans les deux sens, entre **anglais, chinois mandarin, hindi, espagnol, français, arabe, bengali, russe, portugais, ourdou et japonais**.
+
+L'interface reprend la direction artistique commune aux applications SOPP Agents (MEUST, PEPPER, G.E.N.I.S…) : graphite profond, panneaux en dégradé, numérotation en pastilles, accent turquoise — la couleur de la tuile SOPP Language dans le hub — et ambre pour votre propre voix.
 
 Une seule page web. Rien à installer, rien à compiler, aucun serveur. Elle tourne sur téléphone comme sur ordinateur, et une fois hébergée quelque part, le lien est à vous pour aussi longtemps que vous gardez le dépôt.
 
 Les onze langues sont proposées dans les sélecteurs et pour la traduction des textes et documents. La reconnaissance vocale et les voix de synthèse dépendent des langues effectivement prises en charge par le navigateur et installées sur l'appareil. Le traducteur intégré à Chrome ne propose pas toutes les paires : le secours automatique utilise alors un autre moteur. La capture audio interne Gemini Live ne prend pas actuellement en charge l'ourdou ; l'écoute classique par microphone reste disponible selon le navigateur.
+
+---
+
+## L'interface en bref
+
+| Zone | Ordinateur (≥ 1024 px) | Téléphone et tablette |
+|---|---|---|
+| **Barre du haut** | marque SOPP Language, état en direct (prêt / écoute / traduction), indicateur hors ligne, copie du lien inversé, réglages | identique, en compact ; le partage ouvre le menu natif |
+| **Colonne de gauche** | ① langues (avec inversion et paires récentes), ② modes, ③ session (phrases, mots, moteur, chrono, copier / .txt / effacer), confidentialité et raccourcis | — |
+| **Espace de travail** | titre du mode, sélecteur de langues, discussion, transcription en direct, commandes | identique, plein écran |
+| **Modes** | liste dans la colonne | dock fixe en bas de l'écran, à portée de pouce |
+
+Nouveautés de cette version :
+
+- **Paires de langues récentes** : un toucher pour revenir à `EN → FR`, `ES → FR`…
+- **Actions sur chaque traduction** : réécouter, copier, afficher en grand écran.
+- **Documents par glisser-déposer ou collage** (Ctrl/⌘ V d'une capture d'écran), en plus de la photo et du fichier.
+- **Session** : compteur de phrases et de mots, moteur actif, chronomètre.
+- **Réglages en tiroir** avec navigation par sections (Conversation, Voix, Micro, Glossaire, Conférence, Traducteur, Affichage).
+- **Indicateur hors ligne**, notifications qui se ferment seules, compteur de caractères en mode Texte.
+- Raccourcis : `Espace` écouter / arrêter, `1` et `2` choisir le canal, `Échap` fermer, `Ctrl/⌘ ,` réglages.
+
+Ouverte depuis SOPP Agents (`?from=sopp-agents`), l'application réserve la place du bouton de retour partagé : en bas de la colonne sur ordinateur, au bout du dock sur téléphone.
 
 ---
 
@@ -35,7 +60,7 @@ Vous n'avez besoin ni de git, ni de ligne de commande. Tout se fait depuis le si
 3. Nommez-le, par exemple `interprete`. Laissez-le sur **Public** — l'hébergement de pages depuis un dépôt privé demande un compte payant. Le dépôt ne contient aucune donnée personnelle et jamais votre clé API : elle ne sera tapée que dans le navigateur, au moment de l'usage.
 4. Ne cochez rien d'autre, cliquez **Create repository**.
 5. Sur la page du dépôt vide, cliquez **uploading an existing file**.
-6. Glissez-y **tous les fichiers de ce dossier** : `index.html`, `sopp-gate.js`, `manifest.webmanifest`, `sw.js`, `robots.txt`, `.nojekyll`, `icon-192.png`, `icon-512.png`, `icon-maskable.png`, `apple-touch-icon.png`. Le dossier `cloudflare-relay/` contient le code source du relais facultatif, à déployer séparément chez Cloudflare.
+6. Glissez-y **tous les fichiers de ce dossier** : `index.html`, `sopp-gate.js`, `manifest.webmanifest`, `sw.js`, `robots.txt`, `.nojekyll`, `icon.svg`, `icon-192.png`, `icon-512.png`, `icon-maskable.png`, `apple-touch-icon.png`. Le dossier `cloudflare-relay/` contient le code source du relais facultatif, à déployer séparément chez Cloudflare.
 7. Tout en bas, cliquez **Commit changes**.
 8. Onglet **Settings** du dépôt, puis **Pages** dans la colonne de gauche.
 9. Sous *Build and deployment* → *Source*, choisissez **Deploy from a branch**. Juste en dessous : branche **main**, dossier **/ (root)**. Cliquez **Save**.
@@ -217,7 +242,7 @@ Le principe — un petit serveur qui garde la clé et que l'appli appelle à sa 
 
 ### Conversation — le téléphone entre vous deux
 
-Deux gros boutons : *Interlocuteur* et *Moi*. Vous appuyez sur celui de la personne qui va parler. La traduction s'affiche en grand et se dit à voix haute, dans le haut-parleur.
+Deux grands canaux : *Interlocuteur* (turquoise) et *Moi* (ambre), raccourcis `1` et `2`. Vous appuyez sur celui de la personne qui va parler. La traduction s'affiche en grand et se dit à voix haute, dans le haut-parleur.
 
 Activez **Mains libres** : après chaque prise de parole, l'appli bascule seule sur l'autre canal. Vous ne touchez plus le téléphone de la réunion.
 
@@ -230,7 +255,7 @@ C'est la réponse au problème des deux écouteurs. Un téléphone ne peut pas e
 
 Chacun entend sa langue, discrètement, et personne n'a rien à appairer.
 
-Le bouton de partage de l'en-tête prépare un lien avec les deux langues inversées. Sur ordinateur, il copie le lien ; sur téléphone, il ouvre le menu de partage natif. La personne qui le reçoit arrive donc directement dans le sens de traduction qui lui convient.
+Le bouton de partage de la barre du haut prépare un lien avec les deux langues inversées. Sur ordinateur, il copie le lien ; sur téléphone, il ouvre le menu de partage natif. La personne qui le reçoit arrive donc directement dans le sens de traduction qui lui convient.
 
 **Le point délicat, à savoir avant d'essayer :** si vous utilisez un casque Bluetooth avec micro, le navigateur prendra sans doute le micro du casque — donc votre bouche, pas celle d'en face. Utilisez plutôt un écouteur **sans micro**, ou des écouteurs filaires simples, pour que le téléphone continue d'écouter la pièce avec son propre micro.
 
@@ -244,20 +269,20 @@ Ce mode demande un moteur capable de raisonner : **Claude ou Gemini**. MyMemory 
 
 ### Texte — traduction au clavier
 
-Les deux zones de saisie permettent d'écrire soit dans la langue de l'interlocuteur, soit dans la vôtre. Le message traduit apparaît dans la discussion, avec le texte d'origine lorsque cette option est activée. Chaque bulle traduite dispose d'une commande de copie.
+Les deux zones de saisie permettent d'écrire soit dans la langue de l'interlocuteur, soit dans la vôtre (`Entrée` pour traduire, `Maj + Entrée` pour aller à la ligne, 4 000 caractères au plus). Le message traduit apparaît dans la discussion, avec le texte d'origine lorsque cette option est activée. Chaque bulle traduite propose réécoute, copie et grand écran.
 
 ### Documents — photos et fichiers
 
-Les commandes fixes en bas de l'écran permettent de prendre une photo ou de choisir un fichier. Le texte est extrait dans le navigateur, puis traduit avec le moteur sélectionné dans les réglages.
+Les commandes en bas de l'espace de travail permettent de prendre une photo ou de choisir un fichier ; vous pouvez aussi **glisser un fichier** sur l'espace de travail ou **coller une image** depuis le presse-papiers. Le texte est extrait dans le navigateur, puis traduit avec le moteur sélectionné dans les réglages.
 
-- **Photos et images** : l'OCR reconnaît les paragraphes ou groupes de texte. L'original apparaît en bleu et la traduction en jaune. Une phrase sélectionnée est mise en évidence dans les deux bulles.
+- **Photos et images** : l'OCR reconnaît les paragraphes ou groupes de texte. L'original apparaît en turquoise et la traduction en ambre. Une phrase sélectionnée est mise en évidence dans les deux bulles.
 - **PDF** : le texte sélectionnable est extrait directement ; les pages scannées passent par l'OCR. La discussion présente le texte original puis la traduction. Le PDF téléchargé est un document textuel traduit, sans les illustrations de l'original. Pour les écritures non latines que la police PDF intégrée ne sait pas représenter, le téléchargement bascule vers un fichier TXT UTF-8 afin de ne pas perdre les caractères.
 - **Word DOCX et PowerPoint PPTX** : le texte des paragraphes et diapositives est remplacé dans une copie du fichier, ce qui conserve la structure et les éléments graphiques du document.
 - **Fichiers TXT, Markdown et RTF** : les balises et commandes de mise en forme sont retirées avant traduction ; le résultat est téléchargeable en TXT.
 
 Les anciens formats binaires DOC et PPT doivent être convertis en DOCX et PPTX. Pour les autres images, la lecture dépend aussi des formats que le navigateur ou le convertisseur intégré sait décoder.
 
-Le bouton de langue dans l'en-tête ouvre les langues du document lorsque cet onglet est actif. Les historiques de discussion de chaque onglet restent présents pendant que l'application est ouverte ; ils ne sont pas synchronisés ni sauvegardés sur un serveur.
+Le sélecteur de langues de l'espace de travail ouvre les langues du document lorsque ce mode est actif. Les historiques de discussion de chaque onglet restent présents pendant que l'application est ouverte ; ils ne sont pas synchronisés ni sauvegardés sur un serveur.
 
 ---
 
@@ -380,7 +405,8 @@ sw.js                           met l'interface en cache pour un démarrage inst
 robots.txt                      interdit l'indexation
 sopp-gate.js                    verrou d'accès « SOPP Agents », chargé en premier par index.html
 LICENSE                         droits d'utilisation
-icon-*.png                      icônes de l'application
+icon.svg, icon-*.png            icônes de l'application (tuile turquoise SOPP)
+apple-touch-icon.png            icône de l'écran d'accueil iOS
 .nojekyll                       facultatif, désactive le traitement Jekyll de GitHub
 cloudflare-relay/worker.js      source du relais Cloudflare facultatif pour une clé Anthropic partagée, voir §3bis
 ```
