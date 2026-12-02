@@ -7,7 +7,7 @@
 <meta name="googlebot" content="noindex, nofollow">
 <script src="sopp-gate.js"></script>
 <meta name="description" content="SOPP Language — application d’interprétation orale en temps réel, dans les deux sens.">
-<meta name="theme-color" content="#0F1A20">
+<meta name="theme-color" content="#0A1D2D">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -23,26 +23,26 @@
 <style>
 :root{
   color-scheme: dark light;
-  --bg:#0F1A20; --bg-raise:#16252D; --bg-sink:#0A1218;
-  --line:#22343E; --line-soft:#1A2A33;
-  --text:#EAF1F3; --text-dim:#8AA0AC; --text-faint:#5D727E;
-  --them:#7FD4E8; --them-bg:#0F2A34;
-  --me:#F0B44A; --me-bg:#2B2113;
-  --live:#F2604B; --ok:#6FCF97;
+  --bg:#0A1D2D; --bg-raise:#102B3B; --bg-sink:#061523;
+  --line:#25485A; --line-soft:#1B3849;
+  --text:#EAF7F8; --text-dim:#A1BAC3; --text-faint:#718D9A;
+  --them:#78DDEB; --them-bg:#102F3D;
+  --me:#42D7BE; --me-bg:#103B3A;
+  --live:#FF7568; --ok:#70DDB0;
   --r:14px; --pad:16px;
   --font:'Archivo','Noto Sans Arabic','Noto Sans Bengali','Noto Nastaliq Urdu','Hiragino Sans','Noto Sans JP','Noto Sans SC','PingFang SC','Microsoft YaHei','Noto Sans Devanagari','Nirmala UI',system-ui,-apple-system,'Segoe UI',sans-serif;
 }
 @media (prefers-color-scheme: light){
   :root:not([data-theme="dark"]){
-    --bg:#EEF2F3; --bg-raise:#FFFFFF; --bg-sink:#E1E8EA; --line:#C7D3D8; --line-soft:#D8E1E4;
-    --text:#0E1D24; --text-dim:#4E6672; --text-faint:#7B909B;
-    --them:#0E6C86; --them-bg:#DCEFF5; --me:#8A5A08; --me-bg:#FBEECF; --live:#C2352A;
+    --bg:#F0F8F8; --bg-raise:#FFFFFF; --bg-sink:#E1F0F0; --line:#C5DADA; --line-soft:#D8E8E8;
+    --text:#102B37; --text-dim:#4B6874; --text-faint:#748E98;
+    --them:#087286; --them-bg:#DDF4F6; --me:#08796F; --me-bg:#DDF4EF; --live:#C94B49; --ok:#16865D;
   }
 }
 :root[data-theme="light"]{
-  --bg:#EEF2F3; --bg-raise:#FFFFFF; --bg-sink:#E1E8EA; --line:#C7D3D8; --line-soft:#D8E1E4;
-  --text:#0E1D24; --text-dim:#4E6672; --text-faint:#7B909B;
-  --them:#0E6C86; --them-bg:#DCEFF5; --me:#8A5A08; --me-bg:#FBEECF; --live:#C2352A;
+  --bg:#F0F8F8; --bg-raise:#FFFFFF; --bg-sink:#E1F0F0; --line:#C5DADA; --line-soft:#D8E8E8;
+  --text:#102B37; --text-dim:#4B6874; --text-faint:#748E98;
+  --them:#087286; --them-bg:#DDF4F6; --me:#08796F; --me-bg:#DDF4EF; --live:#C94B49; --ok:#16865D;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
@@ -373,8 +373,8 @@ input[type=range]{width:120px;accent-color:var(--them);flex:none}
 @media(prefers-reduced-motion:reduce){.sopp-home-float{transition:none}}
 
 /* SOPP Language — confort tactile et lisibilité dans les deux thèmes */
-:root{--text-dim:#a7b7bf;--text-faint:#8499a5}
-:root[data-theme="light"]{--text-dim:#405a67;--text-faint:#687f8b}
+:root{--text-dim:#A1BAC3;--text-faint:#718D9A}
+:root[data-theme="light"]{--text-dim:#4B6874;--text-faint:#748E98}
 button,.qb,.btn,.toggle,.pair-code,.swap-icon{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 button,.qb,.toggle{min-height:42px}
 .btn{min-height:48px;padding:13px 16px}
