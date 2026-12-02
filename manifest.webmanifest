@@ -1,13 +1,13 @@
 {
-  "name": "Interprète simultané",
-  "short_name": "Interprète",
-  "description": "Traduction orale en temps réel, dans les deux sens.",
+  "name": "SOPP Language",
+  "short_name": "SOPP Language",
+  "description": "Interprétation et traduction multilingue en direct, par texte, voix et documents.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#0A1D2D",
-  "theme_color": "#0A1D2D",
+  "background_color": "#061A2B",
+  "theme_color": "#061A2B",
   "lang": "fr",
   "icons": [
     {

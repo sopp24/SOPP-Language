@@ -1,7 +1,7 @@
 /* Interprète — service worker.
    Met en cache la coquille de l'application pour qu'elle s'ouvre sans réseau.
    La traduction, elle, exige toujours une connexion. */
-const CACHE = "interprete-v6";
+const CACHE = "interprete-v7";
 const SHELL = ["./", "./index.html", "./sopp-gate.js", "./manifest.webmanifest", "./apple-touch-icon.png?v=20261202", "./icon-192.png?v=20261202", "./icon.svg?v=20261202"];
 
 self.addEventListener("install", e => {
