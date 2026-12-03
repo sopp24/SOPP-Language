@@ -427,7 +427,7 @@ button,.qb,.btn,.toggle,.pair-code,.swap-icon{min-height:44px}
   --line-soft:rgba(130,207,218,.13);
   --text:#F0FAFB;
   --text-dim:#B1C9CE;
-  --text-faint:#7E9CA6;
+  --text-faint:#8EAAB4;
   --them:#78E8F0;
   --them-bg:rgba(14,79,99,.34);
   --me:#38D9C1;
@@ -453,7 +453,7 @@ button,.qb,.btn,.toggle,.pair-code,.swap-icon{min-height:44px}
   --line-soft:rgba(8,84,104,.11);
   --text:#102C3A;
   --text-dim:#4E6C76;
-  --text-faint:#748F99;
+  --text-faint:#536F79;
   --them:#087D94;
   --them-bg:#DFF3F5;
   --me:#087C6F;
@@ -466,7 +466,7 @@ button,.qb,.btn,.toggle,.pair-code,.swap-icon{min-height:44px}
     color-scheme:light;
     --bg:#F1F8F9;--bg-raise:#FFFFFF;--bg-sink:#E6F0F2;--panel:#FFFFFF;
     --panel-soft:rgba(255,255,255,.88);--line:rgba(8,84,104,.19);--line-soft:rgba(8,84,104,.11);
-    --text:#102C3A;--text-dim:#4E6C76;--text-faint:#748F99;
+    --text:#102C3A;--text-dim:#4E6C76;--text-faint:#536F79;
     --them:#087D94;--them-bg:#DFF3F5;--me:#087C6F;--me-bg:#DDF4EE;--live:#C74F4A;--ok:#16865D;
   }
 }
@@ -740,7 +740,7 @@ header.app-header{
 .qb[data-act="set"]{border-color:transparent;color:#062331;background:linear-gradient(110deg,var(--brand-cyan),var(--brand-turquoise));font-weight:750}
 .qb.warn{border-color:var(--live);color:var(--live);background:rgba(255,130,121,.08)}
 .channels{display:grid;gap:12px}
-.channels.two,.channels.ear-two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.channels.two,.channels.ear-two{grid-template-columns:repeat(2,minmax(0,1fr));width:100%;max-width:880px;margin-inline:auto}
 .channels.texte-hidden{display:none!important}
 .ch{
   display:flex;min-width:0;min-height:84px;flex-direction:column;align-items:flex-start;gap:4px;
@@ -761,7 +761,7 @@ header.app-header{
 .ch-internal .ch-lang{color:var(--ok)}
 .ch-internal[aria-pressed="true"]{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 10%,transparent)}
 .ch:disabled{opacity:.42;cursor:not-allowed;transform:none}
-#textBar{display:none;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#textBar{display:none;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:100%;max-width:880px;margin-inline:auto}
 #textBar.show{display:grid}
 .trow{min-width:0;padding:12px 14px 10px;border:1px solid var(--line);border-radius:16px;background:rgba(3,21,34,.42)}
 :root[data-theme="light"] .trow{background:#F6FBFB}
@@ -807,7 +807,7 @@ header.app-header{
 .doc-translated,.doc-document-translation{margin-top:10px;color:var(--me);white-space:pre-wrap}
 .doc-document-translation{margin-top:24px;padding-top:18px;border-top:1px solid var(--line-soft)}
 .sheet{
-  position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;
+  position:fixed;inset:0;z-index:100001;display:none;align-items:center;justify-content:center;
   padding:24px;background:rgba(2,12,22,.68);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
 }
 .sheet.show{display:flex}
@@ -851,7 +851,7 @@ input[type=range]{width:130px;flex:none;accent-color:var(--brand-turquoise)}
 .note.warn{color:var(--live)}.note.good{color:var(--ok)}
 .note code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px}
 #big{
-  position:fixed;inset:0;z-index:120;display:none;flex-direction:column;align-items:center;justify-content:center;gap:22px;
+  position:fixed;inset:0;z-index:100002;display:none;flex-direction:column;align-items:center;justify-content:center;gap:22px;
   padding:clamp(20px,5vw,56px);background:radial-gradient(ellipse at 50% 20%,rgba(15,130,149,.17),transparent 48%),var(--bg);
   text-align:center;
 }
@@ -926,15 +926,15 @@ input[type=range]{width:130px;flex:none;accent-color:var(--brand-turquoise)}
   #modes{
     display:flex;gap:5px;width:100%;margin:0;padding:8px 10px;
     overflow-x:auto;overflow-y:hidden;border:0;border-bottom:1px solid var(--line-soft);border-radius:0;
-    background:rgba(5,24,39,.9);box-shadow:none;scrollbar-width:none;
+    background:rgba(5,24,39,.9);box-shadow:none;scrollbar-width:none;scroll-snap-type:x proximity;scroll-padding-inline:12px;
     -webkit-overflow-scrolling:touch;
   }
   :root[data-theme="light"] #modes{background:rgba(249,253,253,.96)}
   #modes::-webkit-scrollbar{display:none}
-  .mode{display:flex;flex:1 0 102px;min-width:102px;min-height:48px;justify-content:flex-start;gap:7px;padding:7px 9px;border-radius:12px;font-size:11px}
-  .mode-symbol{width:26px;height:26px;border-radius:9px;font-size:14px}
-  .mode-copy{gap:2px}
-  .mode small{font-size:9px;white-space:nowrap}
+  .mode{display:flex;flex:0 0 106px;min-width:106px;min-height:64px;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:7px 5px;border-radius:13px;font-size:12px;text-align:center;scroll-snap-align:start}
+  .mode-symbol{width:26px;height:26px;border-radius:9px;font-size:15px}
+  .mode-copy{align-items:center;gap:2px;text-align:center;white-space:normal}
+  .mode small{font-size:9.5px;line-height:1.15;white-space:normal;max-width:100%}
   #banner{width:calc(100% - 20px);margin:7px 10px 0;padding:9px 12px;border-radius:11px;font-size:12px}
   #feed,#app.docs-wide #feed{
     width:100%;max-width:none;min-height:0;margin:0;padding:17px 13px 20px;gap:14px;
@@ -972,10 +972,10 @@ input[type=range]{width:130px;flex:none;accent-color:var(--brand-turquoise)}
   .qb{min-height:35px;padding:6px 11px;font-size:11px}
   .channels{gap:8px}
   .channels.two,.channels.ear-two{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .ch{min-height:76px;padding:10px 11px;border-radius:15px;gap:3px}
+  .ch{min-height:80px;padding:10px 11px;border-radius:15px;gap:3px}
   .ch-role{font-size:10px}
   .ch-lang{font-size:20px}
-  .ch-state{font-size:10px;line-height:1.2}
+  .ch-state{font-size:10.5px;line-height:1.25}
   #textBar{grid-template-columns:minmax(0,1fr);gap:8px}
   #textBar.show{display:grid}
   .trow{padding:10px 12px 8px;border-radius:14px}
@@ -1020,7 +1020,7 @@ input[type=range]{width:130px;flex:none;accent-color:var(--brand-turquoise)}
   #swapLangBtn{width:34px;min-width:34px}
   #shareBtnMobile{width:34px;min-width:34px}
   #modes{padding-inline:8px}
-  .mode{flex-basis:96px;min-width:96px;padding-inline:7px}
+  .mode{flex-basis:100px;min-width:100px;padding-inline:5px}
   .ch{padding-inline:9px}
   .ch-state{font-size:9px}
   .quickbar{gap:5px}
@@ -1029,7 +1029,7 @@ input[type=range]{width:130px;flex:none;accent-color:var(--brand-turquoise)}
   .brand-copy strong{font-size:12px}
   .brand-symbol{width:32px;height:32px}
   #pairBtn .pair-code{font-size:12px}
-  #modes .mode{flex-basis:91px;min-width:91px}
+  #modes .mode{flex-basis:94px;min-width:94px}
   #shareBtnMobile{width:32px;min-width:32px}
   #hdrStatus{display:none}
   .header-tools{grid-column:3}
@@ -1042,6 +1042,10 @@ input[type=range]{width:130px;flex:none;accent-color:var(--brand-turquoise)}
   #app>footer{padding-top:7px;padding-bottom:calc(58px + env(safe-area-inset-bottom))}
   .ch{min-height:62px;padding-block:7px}
   #feed,#app.docs-wide #feed{padding-block:10px}
+}
+@media(min-width:391px) and (max-width:760px){
+  #hdrStatus{gap:5px}
+  #statusTxt{display:inline;font-size:10px;font-weight:600}
 }
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
@@ -1086,7 +1090,7 @@ input[type=range]{width:130px;flex:none;accent-color:var(--brand-turquoise)}
   </nav>
 
   <div id="banner" role="status" aria-live="polite"></div>
-  <div id="feed"></div>
+  <main id="feed" aria-label="Conversation et traductions"></main>
 
   <div id="live">
     <div class="txt" id="liveTxt"></div>
@@ -1136,7 +1140,7 @@ input[type=range]{width:130px;flex:none;accent-color:var(--brand-turquoise)}
   </footer>
 </div>
 
-<div class="sheet" id="sheetLang" role="dialog" aria-modal="true" aria-labelledby="sheetLangTitle">
+<div class="sheet" id="sheetLang" role="dialog" aria-modal="true" aria-labelledby="sheetLangTitle" aria-hidden="true">
   <div class="sheet-inner">
     <h2 id="sheetLangTitle">Langues</h2>
     <p class="sub">Le canal « Interlocuteur » écoute sa langue et vous restitue la vôtre. Le canal « Moi » fait l'inverse.</p>
@@ -1148,7 +1152,7 @@ input[type=range]{width:130px;flex:none;accent-color:var(--brand-turquoise)}
   </div>
 </div>
 
-<div class="sheet" id="docSheet" role="dialog" aria-modal="true" aria-labelledby="docSheetTitle">
+<div class="sheet" id="docSheet" role="dialog" aria-modal="true" aria-labelledby="docSheetTitle" aria-hidden="true">
   <div class="sheet-inner">
     <h2 id="docSheetTitle">Traduire une photo ou un fichier</h2>
     <p class="sub">Choisissez la langue présente dans le document et la langue dans laquelle vous voulez le rendre.</p>
@@ -1171,7 +1175,7 @@ input[type=range]{width:130px;flex:none;accent-color:var(--brand-turquoise)}
   </div>
 </div>
 
-<div class="sheet" id="sheetSet" role="dialog" aria-modal="true" aria-labelledby="sheetSetTitle">
+<div class="sheet" id="sheetSet" role="dialog" aria-modal="true" aria-labelledby="sheetSetTitle" aria-hidden="true">
   <div class="sheet-inner">
     <h2 id="sheetSetTitle">Réglages</h2>
     <p class="sub">Tout reste sur cet appareil.</p>
@@ -1335,7 +1339,7 @@ input[type=range]{width:130px;flex:none;accent-color:var(--brand-turquoise)}
   </div>
 </div>
 
-<div id="big">
+<div id="big" role="dialog" aria-modal="true" aria-labelledby="bigText" aria-describedby="bigSrc" aria-hidden="true">
   <div id="bigText"></div>
   <div id="bigSrc"></div>
   <div class="acts">
@@ -4243,11 +4247,57 @@ $("chThem").onclick = () => startListening("them");
 $("chMe").onclick   = () => startListening("me");
 $("chInternal").onclick = () => startInternalListening();
 
-function openSheet(id){ $(id).classList.add("show"); }
-function closeSheet(id){ $(id).classList.remove("show"); }
+const sheetReturnFocus = new Map();
+function modalFocusable(root){
+  return Array.from(root.querySelectorAll('button:not([disabled]),input:not([type="hidden"]):not([disabled]),select:not([disabled]),textarea:not([disabled]),a[href],[tabindex]:not([tabindex="-1"])'))
+    .filter(el => el.getAttribute("aria-hidden") !== "true" && el.getClientRects().length > 0);
+}
+function openSheet(id){
+  const sheet = $(id);
+  if(!sheet) return;
+  if(!sheet.classList.contains("show")) sheetReturnFocus.set(id, document.activeElement);
+  sheet.classList.add("show");
+  sheet.setAttribute("aria-hidden", "false");
+  const first = modalFocusable(sheet)[0];
+  window.requestAnimationFrame(() => {
+    if(sheet.classList.contains("show") && first){
+      try{ first.focus({preventScroll:true}); }catch(e){ first.focus(); }
+    }
+  });
+}
+function closeSheet(id){
+  const sheet = $(id);
+  if(!sheet) return;
+  sheet.classList.remove("show");
+  sheet.setAttribute("aria-hidden", "true");
+  if(!document.querySelector(".sheet.show")){
+    const previous = sheetReturnFocus.get(id);
+    sheetReturnFocus.delete(id);
+    if(previous && previous.isConnected && previous !== document.body && !previous.disabled){
+      try{ previous.focus({preventScroll:true}); }catch(e){ previous.focus(); }
+    }
+  }
+}
 document.querySelectorAll(".sheet").forEach(s => {
-  s.addEventListener("click", ev => { if(ev.target === s) s.classList.remove("show"); });
+  s.addEventListener("click", ev => { if(ev.target === s) closeSheet(s.id); });
 });
+document.addEventListener("keydown", ev => {
+  if(ev.key !== "Tab") return;
+  const sheet = document.querySelector(".sheet.show");
+  const modal = sheet || ($("big").classList.contains("show") ? $("big") : null);
+  if(!modal) return;
+  const nodes = modalFocusable(modal);
+  if(!nodes.length){ ev.preventDefault(); return; }
+  const first = nodes[0], last = nodes[nodes.length - 1];
+  if(!modal.contains(document.activeElement)){
+    ev.preventDefault();
+    (ev.shiftKey ? last : first).focus();
+  }else if(ev.shiftKey && document.activeElement === first){
+    ev.preventDefault(); last.focus();
+  }else if(!ev.shiftKey && document.activeElement === last){
+    ev.preventDefault(); first.focus();
+  }
+}, true);
 
 function fillSelects(){
   const opts = Object.keys(LANGS).map(k => '<option value="' + k + '">' + esc(LANGS[k].label) + "</option>").join("");
@@ -4584,6 +4634,7 @@ $("btnMicTest").onclick = async () => {
 };
 
 /* grand écran */
+let bigReturnFocus = null;
 function openBig(){
   const last = S.mode === "conf"
     ? (S.bullets.length ? {trans:S.bullets[S.bullets.length-1].text, src:"", to:S.me, side:"them", pros:null} : null)
@@ -4593,9 +4644,21 @@ function openBig(){
   $("bigText").style.color = last.side === "them" ? "var(--them)" : "var(--me)";
   $("bigSrc").textContent = last.src || "";
   $("bigReplay").onclick = () => { stopSpeaking(); say(last.trans, last.to, last.pros); };
+  bigReturnFocus = document.activeElement;
   $("big").classList.add("show");
+  $("big").setAttribute("aria-hidden", "false");
+  window.requestAnimationFrame(() => $("bigClose").focus());
 }
-$("bigClose").onclick = () => $("big").classList.remove("show");
+function closeBig(){
+  $("big").classList.remove("show");
+  $("big").setAttribute("aria-hidden", "true");
+  const previous = bigReturnFocus;
+  bigReturnFocus = null;
+  if(previous && previous.isConnected && previous !== document.body && !previous.disabled){
+    try{ previous.focus({preventScroll:true}); }catch(e){ previous.focus(); }
+  }
+}
+$("bigClose").onclick = closeBig;
 
 /* transcription */
 function transcript(){
@@ -4647,13 +4710,14 @@ $("setDone").onclick = () => closeSheet("sheetSet");
 
 /* clavier */
 document.addEventListener("keydown", ev => {
-  const tag = ev.target.tagName;
-  if(tag === "SELECT" || tag === "INPUT" || tag === "TEXTAREA") return;
   if(ev.key === "Escape"){
-    $("big").classList.remove("show");
-    document.querySelectorAll(".sheet").forEach(s => s.classList.remove("show"));
+    const sheet = document.querySelector(".sheet.show");
+    if(sheet){ closeSheet(sheet.id); ev.preventDefault(); return; }
+    if($("big").classList.contains("show")){ closeBig(); ev.preventDefault(); return; }
     return;
   }
+  const tag = ev.target.tagName;
+  if(tag === "SELECT" || tag === "INPUT" || tag === "TEXTAREA") return;
   if(S.mode === "text") return;
   if(document.querySelector(".sheet.show") || $("big").classList.contains("show")) return;   /* raccourcis inactifs sous une fenêtre ouverte */
   if(ev.code === "Space" && (tag === "BUTTON" || tag === "A")) return;                      /* Espace doit activer le bouton ciblé */
