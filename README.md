@@ -215,9 +215,16 @@ Le principe — un petit serveur qui garde la clé et que l'appli appelle à sa 
 
 ## 4. Les cinq modes
 
+L'interface « Aurora Duo » reprend les codes visuels de SOPP Agents (verre dépoli, ruban de soie lumineux, grands titres serrés) avec la palette du logo : **cyan** pour l'interlocuteur, **lilas** pour vous.
+
+- **Ordinateur** : une capsule flottante en haut regroupe les modes (sélecteur à pastille glissante), la paire de langues, le partage et les réglages. Les réglages s'ouvrent en panneau latéral. Un fichier peut être glissé directement sur la page en mode Documents.
+- **Téléphone et tablette** : barre d'onglets en bas, comme une application native, feuilles qui montent du bas, boutons micro ronds.
+
 ### Conversation — le téléphone entre vous deux
 
-Deux gros boutons : *Interlocuteur* et *Moi*. Vous appuyez sur celui de la personne qui va parler. La traduction s'affiche en grand et se dit à voix haute, dans le haut-parleur.
+L'écran est partagé en deux panneaux : celui de l'**interlocuteur** et le **vôtre**. Chacun affiche toute la conversation **dans la langue de sa personne** : ce qu'elle a dit, et la traduction de ce que l'autre a répondu. Chaque panneau a son propre bouton micro ; ses consignes sont écrites dans la langue du panneau.
+
+Sur téléphone, les deux panneaux sont empilés et celui de l'interlocuteur est **retourné à 180°**, pour qu'il puisse le lire depuis l'autre côté de la table. Le bouton ⟳ de son panneau annule ou rétablit ce retournement.
 
 Activez **Mains libres** : après chaque prise de parole, l'appli bascule seule sur l'autre canal. Vous ne touchez plus le téléphone de la réunion.
 
@@ -244,7 +251,7 @@ Ce mode demande un moteur capable de raisonner : **Claude ou Gemini**. MyMemory 
 
 ### Texte — traduction au clavier
 
-Les deux zones de saisie permettent d'écrire soit dans la langue de l'interlocuteur, soit dans la vôtre. Le message traduit apparaît dans la discussion, avec le texte d'origine lorsque cette option est activée. Chaque bulle traduite dispose d'une commande de copie.
+Mêmes deux panneaux qu'en Conversation, chacun avec sa zone de saisie : l'une pour écrire dans la langue de l'interlocuteur, l'autre dans la vôtre. Le message traduit apparaît dans le panneau d'en face, avec le texte d'origine lorsque cette option est activée. Chaque bulle traduite dispose d'une commande de copie.
 
 ### Documents — photos et fichiers
 
